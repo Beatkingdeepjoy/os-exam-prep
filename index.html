@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Exam Prep 🚀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- Particles container -->
+<div class="particles" id="particles"></div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">// OS_EXAM_PREP</div>
+    <div class="exam-badge">📅 Exam Tomorrow!</div>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Operating System<br>Complete Revision 🖥️</h1>
+  <p>All chapters • All theory • All numericals • Code examples • Ready to ace your exam!</p>
+</div>
+
+<!-- Chapter Navigation -->
+<div class="chapter-nav">
+  <button class="ch-btn active" onclick="showChapter('ch0')">🏠 Overview</button>
+  <button class="ch-btn" onclick="showChapter('ch1')">📖 Ch1: OS Basics</button>
+  <button class="ch-btn" onclick="showChapter('ch2')">⚙️ Ch2: Types of OS</button>
+  <button class="ch-btn" onclick="showChapter('ch3')">🧩 Ch3: Process Mgmt</button>
+  <button class="ch-btn" onclick="showChapter('ch4')">📅 Ch4: CPU Scheduling</button>
+  <button class="ch-btn" onclick="showChapter('ch5')">🔄 Ch5: Synchronization</button>
+  <button class="ch-btn" onclick="showChapter('ch6')">🧵 Ch6: Threads</button>
+  <button class="ch-btn" onclick="showChapter('ch7')">💀 Ch7: Deadlock</button>
+  <button class="ch-btn" onclick="showChapter('ch8')">💾 Ch8: Memory Mgmt</button>
+  <button class="ch-btn" onclick="showChapter('ch9')">💻 Ch9: All Code</button>
+</div>
+
+<div class="main">
+
+<!-- ========= CHAPTER 0: OVERVIEW ========= -->
+<div id="ch0" class="chapter active">
+  <div class="chapter-title" style="color:var(--accent2);">
+    <div class="icon" style="background:rgba(6,182,212,0.15);">🏠</div>
+    Quick Overview — What You Need to Know
+  </div>
+  <div class="cards-grid">
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>All Topics at a Glance</div>
+      <ul class="point-list">
+        <li>✅ OS Definition, Types of Software, Booting</li>
+        <li>✅ Functions: Process, Memory, I/O, File Management</li>
+        <li>✅ Types of OS: Batch, Multi-prog, Multi-task, Multi-proc, etc.</li>
+        <li>✅ Advantages & Disadvantages of OS</li>
+        <li>✅ Process Management, PCB, Process States</li>
+        <li>✅ CPU Scheduling: FCFS, SJF, SRTF, RR, Priority</li>
+        <li>✅ Process Synchronization, Race Condition</li>
+        <li>✅ Critical Section, Mutex, Semaphore</li>
+        <li>✅ Threads — User/Kernel/Hybrid</li>
+        <li>✅ Deadlock — RAG, Banker's Algorithm</li>
+        <li>✅ Memory Management, Page Replacement</li>
+      </ul>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>⚡ Must-Know Formulas</div>
+      <div class="formula">TAT = CT − AT</div>
+      <div class="formula">WT = TAT − BT</div>
+      <div class="formula">Avg TAT = ΣT AT / n</div>
+      <div class="formula">Avg WT = ΣWT / n</div>
+      <div class="formula">Fork output = 2ⁿ (n = no. of fork calls)</div>
+      <div class="formula">No. of child processes = 2ⁿ − 1</div>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>🔑 Key Definitions (1 line each)</div>
+      <ul class="point-list">
+        <li><strong>OS:</strong> Software that manages hardware & software resources</li>
+        <li><strong>Process:</strong> A program in execution</li>
+        <li><strong>Thread:</strong> Lightweight process — smallest unit of CPU use</li>
+        <li><strong>PCB:</strong> Data structure holding all info about a process</li>
+        <li><strong>Semaphore:</strong> Integer variable for mutual exclusion</li>
+        <li><strong>Deadlock:</strong> All processes wait for each other — no progress</li>
+        <li><strong>Race Condition:</strong> Wrong result when unsynchronized processes access shared data</li>
+        <li><strong>Critical Section:</strong> Code segment accessing shared resources</li>
+        <li><strong>Context Switch:</strong> Saving/restoring process state when switching CPU</li>
+        <li><strong>Starvation:</strong> Low priority process waits indefinitely</li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>📊 Scheduling Algorithms Comparison</div>
+      <table class="data-table">
+        <tr><th>Algorithm</th><th>Type</th><th>Criteria</th></tr>
+        <tr><td>FCFS</td><td>Non-preemptive</td><td>Arrival Time</td></tr>
+        <tr><td>SJF</td><td>Non-preemptive</td><td>Burst Time (shortest first)</td></tr>
+        <tr><td>SRTF</td><td>Preemptive</td><td>Remaining Time (shortest)</td></tr>
+        <tr><td>Round Robin</td><td>Preemptive</td><td>Time Quantum</td></tr>
+        <tr><td>Priority</td><td>Both</td><td>Priority number</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 1: OS BASICS ========= -->
+<div id="ch1" class="chapter">
+  <div class="chapter-title" style="color:var(--accent1);">
+    <div class="icon" style="background:rgba(124,58,237,0.15);">📖</div>
+    Chapter 1: Basics of Operating System
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-num">01</span><h2>What is an Operating System?</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>Definition</div>
+      <ul class="point-list">
+        <li>An OS is the <strong>fundamental software</strong> that manages a computer's software and hardware resources</li>
+        <li>It acts as an <strong>intermediary between users and the system</strong></li>
+        <li>It is a <strong>system software</strong> which manages computer hardware and software</li>
+        <li>Serves as an <strong>interface between user and computer hardware</strong></li>
+        <li>Allows you to perform tasks <strong>without knowing computer language</strong></li>
+        <li>Examples: <strong>Linux, Android, Windows, BlackBerry, Unix, Symbian, iOS</strong></li>
+      </ul>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Types of Software</div>
+      <ul class="point-list">
+        <li><strong>Application Software (Apps):</strong> End-user programs — Word, Chrome, Games</li>
+        <li><strong>System Software (OS):</strong> Manages hardware — Windows, Linux, Android</li>
+        <li>Software <strong>tells the computer HOW to perform a task</strong></li>
+        <li><strong>Source Code</strong> → (Conversion) → <strong>Object Code</strong></li>
+        <li><strong>Hardware:</strong> Collection of physical elements of a computer system (CPU, RAM, HDD)</li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>Booting</div>
+      <ul class="point-list">
+        <li><strong>Warm Boot (Restart):</strong> ON → OFF → ON again. Restarts without completely powering off</li>
+        <li><strong>Cold Boot (Shut Down):</strong> OFF → ON. Complete shutdown and fresh start</li>
+        <li>Booting = Process of loading OS into RAM when computer starts</li>
+      </ul>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>GUI — Graphical User Interface</div>
+      <ul class="point-list">
+        <li>GUI = when user requests something to computer and <strong>computer responds graphically</strong></li>
+        <li>Example: <strong>Turning camera on/off, changing Google Meet icon colour</strong></li>
+        <li>Very easy to understand even for beginners</li>
+        <li>OS provides GUI as an interface (advantage)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-num">02</span><h2>Functions of Operating System</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>1. Process Management</div>
+      <ul class="point-list">
+        <li>Manages the <strong>execution of multiple applications and tasks</strong></li>
+        <li>Schedules them efficiently and handles <strong>communication between them</strong></li>
+      </ul>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>2. Memory Management</div>
+      <ul class="point-list">
+        <li><strong>Allocates and deallocates</strong> memory space for running programs</li>
+        <li>Also manages memory for the <strong>operating system itself</strong></li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>3. I/O Management</div>
+      <ul class="point-list">
+        <li>Manages the <strong>flow of data between computer and peripheral devices</strong></li>
+        <li>Devices: <strong>keyboards, monitors, printers</strong></li>
+      </ul>
+    </div>
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>4. File Management</div>
+      <ul class="point-list">
+        <li><strong>Organizes and controls</strong> the storage of files</li>
+        <li>Manages files on <strong>storage devices</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-num">03</span><h2>Why Do We Need an OS?</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="card c6">
+      <div class="card-title"><div class="dot"></div>Reasons</div>
+      <ul class="point-list">
+        <li>i) To manage hardware resources <strong>efficiently</strong></li>
+        <li>ii) To run <strong>multiple programs simultaneously</strong></li>
+        <li>iii) To provide a <strong>user-friendly environment</strong></li>
+        <li>iv) To ensure <strong>system security and access control</strong></li>
+        <li>v) To improve <strong>system performance and reliability</strong></li>
+        <li>vi) Performs core functions like <strong>process, memory & file management</strong></li>
+        <li>vii) Manages computer resources such as <strong>CPU, memory & file</strong></li>
+      </ul>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>Advantages of OS</div>
+      <ul class="point-list">
+        <li><strong>User-Friendly Interface (GUI):</strong> Easy to understand, even for beginners</li>
+        <li><strong>Resource Management:</strong> Efficiently manages CPU, memory, storage</li>
+        <li><strong>Multitasking:</strong> Run multiple applications simultaneously</li>
+        <li><strong>Abstraction:</strong> Hides hardware complexity, focuses on task</li>
+        <li><strong>Security:</strong> Provides protection, authentication, encryption</li>
+        <li><strong>Software Environment:</strong> Platform to run software, apps, games</li>
+        <li><strong>Data Management:</strong> Securely stores and manages user data</li>
+        <li><strong>Intermediary:</strong> Bridge between software and hardware</li>
+      </ul>
+    </div>
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>Disadvantages of OS</div>
+      <ul class="point-list">
+        <li><strong>Cost:</strong> Proprietary OS can be expensive</li>
+        <li><strong>Complexity:</strong> Some systems are difficult to design/implement/maintain</li>
+        <li><strong>Updates:</strong> Frequent updates are sometimes problematic</li>
+        <li><strong>Limited Customization:</strong> Hard to modify proprietary OS</li>
+        <li><strong>No Source Code Access:</strong> Closed source (Windows, macOS)</li>
+        <li><strong>Vendor Dependence:</strong> Dependent on vendor for support</li>
+        <li><strong>Compatibility Restrictions:</strong> Software may not work on all OS</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-num">04</span><h2>System Design & Implementation</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>System Design</div>
+      <ul class="point-list">
+        <li>OS involves <strong>defining its architecture</strong> and core components</li>
+        <li>Process, memory, file management to <strong>meet user & system goals</strong></li>
+        <li>Coding it using <strong>language like C/C++</strong> to manage hardware</li>
+        <li>Provide a <strong>platform for applications</strong></li>
+      </ul>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Design Goals</div>
+      <ul class="point-list">
+        <li><strong>User Goals:</strong> Easy to use, reliable, fast & safe</li>
+        <li><strong>System Goals:</strong> Easy of design, maintenance, efficient & error-free</li>
+        <li>Design must be <strong>reliable, flexible & user-friendly</strong></li>
+        <li>Goals must be <strong>compatible with user expectations</strong></li>
+        <li><strong>Hardware Choice:</strong> Heavily influences design</li>
+        <li><strong>System Types:</strong> Design varies — batch, time sharing, multi-user, real time</li>
+      </ul>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>Implementation Aspects</div>
+      <ul class="point-list">
+        <li>Writing source code in <strong>high-level language</strong> (C/C++)</li>
+        <li>Compiling into <strong>object code</strong></li>
+        <li>Main function of OS: <strong>Control execution of a program</strong></li>
+        <li>Services: File management, memory management, I/O management, power management</li>
+        <li><strong>Techniques:</strong> Various interfaces, Boot loader, Debugging</li>
+        <li><strong>Process:</strong> Requirement → Analysis → Debugging → Coding → Testing → Implementation → Maintenance → Deployment</li>
+        <li><strong>Deployment:</strong> Refers to delivery, support & feedback</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 2: TYPES OF OS ========= -->
+<div id="ch2" class="chapter">
+  <div class="chapter-title" style="color:var(--accent2);">
+    <div class="icon" style="background:rgba(6,182,212,0.15);">⚙️</div>
+    Chapter 2: Types of Operating System
+  </div>
+  <div class="cards-grid">
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>1. Batch Processing OS</div>
+      <ul class="point-list">
+        <li>All jobs are <strong>executed together like a same batch</strong></li>
+        <li>Used for <strong>executing large projects</strong></li>
+        <li>No direct interaction between user and computer during execution</li>
+        <li>Example: Payroll, bank statements</li>
+        <li><strong>Type: Non-preemptive</strong></li>
+      </ul>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>2. Multi-Programming OS</div>
+      <ul class="point-list">
+        <li>Deals with <strong>multiple programming at the same time</strong></li>
+        <li>Multiple programs kept in memory; CPU switches between them</li>
+        <li>Improves <strong>CPU utilization</strong></li>
+        <li>Reduces idle time of CPU</li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>3. Multi-Tasking OS (Time-Sharing)</div>
+      <ul class="point-list">
+        <li>Allows <strong>multiple users to share a single computer</strong></li>
+        <li><strong>Allocated specific time</strong> quantum to each process</li>
+        <li>Also called <strong>Time-Sharing OS</strong></li>
+        <li>Gives illusion of simultaneous execution</li>
+        <li>Example: Unix, Linux</li>
+      </ul>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>4. Multi-Processing OS</div>
+      <ul class="point-list">
+        <li>Uses <strong>multiple CPUs</strong> within one system</li>
+        <li>Executes tasks <strong>in parallel</strong></li>
+        <li>Increases reliability (if one CPU fails, others continue)</li>
+        <li>Increases throughput significantly</li>
+      </ul>
+    </div>
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>5. Distributed OS</div>
+      <ul class="point-list">
+        <li>Manages <strong>multiple independent computers as a single system</strong></li>
+        <li>Resources shared across the network transparently</li>
+        <li>Fault tolerant — failure of one node doesn't stop system</li>
+      </ul>
+    </div>
+    <div class="card c6">
+      <div class="card-title"><div class="dot"></div>6. Network OS</div>
+      <ul class="point-list">
+        <li>Manages <strong>shared resources across a network</strong></li>
+        <li>Provides shared file access, printer sharing</li>
+        <li>Example: Windows Server, Novell NetWare</li>
+      </ul>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>7. Real-Time OS (RTOS)</div>
+      <ul class="point-list">
+        <li>Useful for <strong>real-time applications</strong></li>
+        <li><strong>Hard Real-Time:</strong> Strict deadline — delay causes <strong>permanent loss</strong></li>
+        <li><strong>Soft Real-Time:</strong> Little bit delay is acceptable or manageable — delay causes <strong>temporary loss</strong></li>
+        <li>Example: Missile guidance, pacemakers, industrial control</li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>8. Mobile OS</div>
+      <ul class="point-list">
+        <li>Designed for <strong>mobile devices</strong></li>
+        <li>Examples: <strong>Android, iOS, BlackBerry, Symbian</strong></li>
+        <li><strong>We cannot run our mobile without this type of OS</strong></li>
+        <li>Optimized for touch input, battery life, connectivity</li>
+      </ul>
+    </div>
+    <div class="card-full card c2">
+      <div class="card-title"><div class="dot"></div>📊 All Types Summary Table</div>
+      <table class="data-table">
+        <tr><th>#</th><th>Type</th><th>Key Feature</th><th>Example</th></tr>
+        <tr><td>1</td><td>Batch</td><td>Jobs executed in batches, no user interaction</td><td>IBM OS/360</td></tr>
+        <tr><td>2</td><td>Multi-Programming</td><td>Multiple programs in memory, CPU switches</td><td>Unix</td></tr>
+        <tr><td>3</td><td>Multi-Tasking</td><td>Time-sharing, each gets time quantum</td><td>Linux, Unix</td></tr>
+        <tr><td>4</td><td>Multi-Processing</td><td>Multiple CPUs, parallel execution</td><td>Server OS</td></tr>
+        <tr><td>5</td><td>Distributed</td><td>Multiple computers as single system</td><td>Google OS</td></tr>
+        <tr><td>6</td><td>Network</td><td>Shared resources across network</td><td>Windows Server</td></tr>
+        <tr><td>7</td><td>Real-Time</td><td>Hard deadline (Hard) or flexible (Soft)</td><td>VxWorks, RTOS</td></tr>
+        <tr><td>8</td><td>Mobile</td><td>For mobile devices</td><td>Android, iOS</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 3: PROCESS MANAGEMENT ========= -->
+<div id="ch3" class="chapter">
+  <div class="chapter-title" style="color:var(--accent3);">
+    <div class="icon" style="background:rgba(16,185,129,0.15);">🧩</div>
+    Chapter 3: Process Management
+  </div>
+  <div class="sec-header"><span class="sec-num">01</span><h2>What is Process Management?</h2></div>
+  <div class="cards-grid">
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>Definition</div>
+      <ul class="point-list">
+        <li>Process management is the <strong>system's core function</strong> for handling programs in execution (processes)</li>
+        <li>Done by <strong>creating, scheduling, synchronizing and terminating</strong> them</li>
+        <li>Ensures efficient use of <strong>CPU, memory & I/O resources</strong></li>
+        <li>Enables <strong>multi-tasking</strong> and maintains system stability</li>
+        <li>Uses <strong>PCB (Process Control Blocks)</strong> and CPU scheduling algorithms</li>
+      </ul>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Functions of Process Management</div>
+      <ul class="point-list">
+        <li><strong>i) Process Creation & Termination:</strong> Creating unique process IDs, setting up PCBs, reclaiming resources when finished</li>
+        <li><strong>ii) CPU Scheduling:</strong> Deciding which process gets CPU next using algorithms</li>
+        <li><strong>iii) Process State Management:</strong> Tracking processes through various states</li>
+        <li><strong>iv) Process Synchronization:</strong> Coordinating processes, sharing resources</li>
+        <li><strong>v) IPC (Inter-Process Communication):</strong> Methods for processes to exchange data</li>
+        <li><strong>vi) Deadlock Handling:</strong> Detecting and handling circular wait situations</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec-header"><span class="sec-num">02</span><h2>Process States</h2></div>
+  <div class="cards-grid">
+    <div class="card-full c1">
+      <div class="card-title"><div class="dot"></div>Process State Diagram</div>
+      <div class="state-diagram">
+        <div class="states-row">
+          <div class="state-box state-new">NEW<br><small>Create</small></div>
+          <div class="state-arrow">→ LTS →</div>
+          <div class="state-box state-ready">READY<br><small>RAM/STS</small></div>
+          <div class="state-arrow">→ Priority →</div>
+          <div class="state-box state-running">RUNNING<br><small>CPU</small></div>
+          <div class="state-arrow">→ Dealloc →</div>
+          <div class="state-box state-terminated">TERMINATED</div>
+        </div>
+        <div style="text-align:center;margin-top:1rem;color:var(--muted);font-size:0.8rem;">
+          Running → I/O Request → <span style="color:var(--accent4);">WAITING/BLOCKED</span> → I/O Done → Ready
+        </div>
+        <div style="text-align:center;margin-top:0.5rem;color:var(--muted);font-size:0.8rem;">
+          Ready/Running → Suspend → <span style="color:var(--accent2);">SUSPEND READY / SUSPEND WAIT</span> (Backing Store)
+        </div>
+      </div>
+      <div class="compare-grid" style="margin-top:1rem;">
+        <div>
+          <ul class="point-list">
+            <li><strong>NEW:</strong> Process being created</li>
+            <li><strong>READY:</strong> Process waiting to be assigned CPU</li>
+            <li><strong>RUNNING:</strong> Process being executed by CPU</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="point-list">
+            <li><strong>WAITING/BLOCKED:</strong> Waiting for I/O operation</li>
+            <li><strong>TERMINATED:</strong> Process finished execution</li>
+            <li><strong>LTS:</strong> Long Term Scheduler | <strong>STS:</strong> Short Term Scheduler | <strong>MTS:</strong> Medium Term Scheduler</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-header"><span class="sec-num">03</span><h2>PCB — Process Control Block</h2></div>
+  <div class="cards-grid">
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>What is PCB?</div>
+      <ul class="point-list">
+        <li>PCB = <strong>Process Control Block</strong></li>
+        <li>A <strong>crucial data structure</strong> holding all information about a single process</li>
+        <li>Used by OS to <strong>manage, schedule and switch between processes</strong> efficiently</li>
+        <li>Each process is given a <strong>unique Process ID (PID)</strong> for identification</li>
+        <li>OS updates PCB during <strong>state transitions</strong></li>
+      </ul>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>PCB Contents</div>
+      <ul class="point-list">
+        <li><strong>Process State:</strong> new, ready, running, waiting, terminated</li>
+        <li><strong>Process ID (PID):</strong> Unique identifier</li>
+        <li><strong>Program Counter (PC):</strong> Address of next instruction to execute</li>
+        <li><strong>CPU Registers:</strong> Stores data temporarily during execution</li>
+        <li><strong>CPU Scheduling Info:</strong> Which process gets CPU next (FIFO algorithm)</li>
+        <li><strong>Memory Limit:</strong> Storing unit that stores data temporarily</li>
+        <li><strong>List of Open Files:</strong> Total list of open files and I/O devices</li>
+        <li><strong>Pointers:</strong> Links to parent and child processes</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec-header"><span class="sec-num">04</span><h2>User Mode & Kernel Mode</h2></div>
+  <div class="cards-grid">
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>Two Modes</div>
+      <ul class="point-list">
+        <li><strong>User Mode:</strong> Restricted mode — user programs execute here. Limited access to resources</li>
+        <li><strong>Kernel Mode:</strong> Privileged mode — OS runs here. Full access to hardware</li>
+        <li>Transition via <strong>System Call</strong></li>
+        <li>Flow: User Process Executing → Gets System Call → Execute System Call (Kernel) → Return from System Call → Back to User Mode</li>
+      </ul>
+    </div>
+    <div class="card c6">
+      <div class="card-title"><div class="dot"></div>System Calls</div>
+      <ul class="point-list">
+        <li>A system call is the <strong>programmatic interface</strong> through which user-level processes request privileged services from the kernel</li>
+        <li>Such as hardware access, file management, process creation</li>
+        <li><strong>File Related:</strong> open(), Read(), Write(), close(), CreateFile()</li>
+        <li><strong>Device Related:</strong> Read(), Write(), Reposition(), ioctl(), Entrelat()</li>
+        <li><strong>Information:</strong> getpid(), attributes, getSystemTime and data</li>
+        <li><strong>Process Control:</strong> Load, Execute, about, Fork, wait, signal, Allocate</li>
+        <li><strong>Classification:</strong> Pipe(), Create/delete communications, shmget()</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec-header"><span class="sec-num">05</span><h2>Fork() System Call</h2></div>
+  <div class="cards-grid">
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>Fork() Returns</div>
+      <ul class="point-list">
+        <li><strong>0:</strong> Returned to the Child process</li>
+        <li><strong>+ve:</strong> Returned to the Parent process</li>
+        <li><strong>-1:</strong> Fork failed (error creating child)</li>
+        <li>Fork creates an <strong>exact copy (clone)</strong> of the parent process</li>
+      </ul>
+      <div class="formula">Output = 2ⁿ (where n = number of fork() calls)</div>
+      <div class="formula">Child Processes = 2ⁿ − 1</div>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>Fork Examples</div>
+      <ul class="point-list">
+        <li><strong>1 fork():</strong> 2¹ = 2 outputs (P + C₁), Hello printed 2 times</li>
+        <li><strong>2 fork():</strong> 2² = 4 outputs, Hello printed 4 times</li>
+        <li><strong>n fork():</strong> 2ⁿ outputs, Hello printed 2ⁿ times</li>
+      </ul>
+      <div class="divider"></div>
+      <div class="card-title" style="margin-top:0.5rem;"><div class="dot"></div>Code</div>
+      <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>fork_example.c</div>
+      <div class="code-block">
+<span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="fn">fork</span>();             <span class="cm">// 1 fork = 2 processes</span>
+  <span class="fn">printf</span>(<span class="str">"Hello\n"</span>);  <span class="cm">// prints 2 times</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cm">// With 2 forks:</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="fn">fork</span>(); <span class="fn">fork</span>();       <span class="cm">// 2² = 4 outputs</span>
+  <span class="fn">printf</span>(<span class="str">"Hello\n"</span>);  <span class="cm">// prints 4 times</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cm">// HW: How many times Hello printed?</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">int</span> a;
+  <span class="kw">for</span>(a=<span class="num">1</span>;a&lt;<span class="num">5</span>;a++)
+    <span class="fn">fork</span>();            <span class="cm">// 4 forks = 2⁴=16</span>
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, a);
+}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 4: CPU SCHEDULING ========= -->
+<div id="ch4" class="chapter">
+  <div class="chapter-title" style="color:var(--accent4);">
+    <div class="icon" style="background:rgba(245,158,11,0.15);">📅</div>
+    Chapter 4: CPU Scheduling
+  </div>
+  <div class="highlight-box info" style="margin-bottom:1rem;">
+    <div class="icon">💡</div>
+    <div class="text"><strong>Key Formulas:</strong> TAT = CT − AT | WT = TAT − BT | Avg TAT = ΣTAT/n | Avg WT = ΣWT/n | AT=Arrival, BT=Burst, CT=Completion</div>
+  </div>
+  <div class="cards-grid">
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>SJF — Shortest Job First</div>
+      <ul class="point-list">
+        <li><strong>Non-Preemptive</strong> — once CPU assigned, runs to completion</li>
+        <li>Process with <strong>shortest burst time</strong> gets CPU next</li>
+        <li>Reduces average waiting time</li>
+        <li>Problem: <strong>Starvation</strong> of long processes</li>
+      </ul>
+      <div class="divider"></div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;">📊 Numerical Example from Notes:</div>
+      <table class="data-table">
+        <tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>
+        <tr><td>P₁</td><td>1</td><td>3</td><td>6</td><td>5</td><td>2</td></tr>
+        <tr><td>P₂</td><td>2</td><td>4</td><td>16</td><td>8(sic:14?)</td><td>4(10?)</td></tr>
+        <tr><td>P₃</td><td>1</td><td>2</td><td>3</td><td>2</td><td>0</td></tr>
+        <tr><td>P₄</td><td>4</td><td>4</td><td>14</td><td>10</td><td>6</td></tr>
+      </table>
+      <div class="formula">Avg TAT = (5+8+2+10)/4 = 6.25 | Avg WT = (2+4+0+6)/4 = 3</div>
+      <div class="gantt" style="margin-top:0.5rem;">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;">Gantt Chart: P₃→P₁→P₂→P₄</div>
+        <div class="gantt-row">
+          <div class="gantt-bar g3" style="width:40px;">P₃</div>
+          <div class="gantt-bar g1" style="width:60px;">P₁</div>
+          <div class="gantt-bar g2" style="width:80px;">P₂(10→?)</div>
+          <div class="gantt-bar g4" style="width:80px;">P₄</div>
+        </div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">0 &nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14→19</div>
+      </div>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>SRTF — Shortest Remaining Time First</div>
+      <ul class="point-list">
+        <li><strong>Preemptive version of SJF</strong></li>
+        <li>At every moment, process with <strong>shortest remaining burst time</strong> gets CPU</li>
+        <li>Best for minimizing average waiting time</li>
+        <li>Higher context switch overhead</li>
+      </ul>
+      <div class="divider"></div>
+      <table class="data-table">
+        <tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>
+        <tr><td>P₁</td><td>0</td><td>7</td><td>11</td><td>11</td><td>4</td></tr>
+        <tr><td>P₂</td><td>1</td><td>4</td><td>5</td><td>4</td><td>0</td></tr>
+        <tr><td>P₃</td><td>2</td><td>8</td><td>19</td><td>17</td><td>9</td></tr>
+      </table>
+      <div class="formula">At t=1: P₁(rem6) vs P₂(4) → P₂ runs. At t=5: P₁(rem6) vs P₃(8) → P₁ runs</div>
+      <ul class="point-list" style="margin-top:0.5rem;">
+        <li>t=0→P₁, t=1→P₁,P₂ arrive, P₂ shorter (4&lt;6), P₂ preempts</li>
+        <li>t=5→P₂ done, P₁ resumes (rem=6), t=2→P₁,P₂,P₃ arrive</li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>Round Robin (RR)</div>
+      <ul class="point-list">
+        <li><strong>Preemptive</strong> — each process gets a <strong>fixed time quantum (TQ)</strong></li>
+        <li>After TQ expires, process goes back to <strong>ready queue</strong></li>
+        <li>Fair — no starvation</li>
+        <li>Higher TQ → behaves like FCFS | Lower TQ → more context switches</li>
+      </ul>
+      <div class="divider"></div>
+      <table class="data-table">
+        <tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>
+        <tr><td>P₁</td><td>0</td><td>8(×3)</td><td>12</td><td>12</td><td>7 (12-8+3?)</td></tr>
+        <tr><td>P₂</td><td>1</td><td>4(×2)</td><td>11</td><td>10</td><td>6</td></tr>
+        <tr><td>P₃</td><td>2</td><td>2(×0)</td><td>6</td><td>4</td><td>6(sic)</td></tr>
+        <tr><td>P₄</td><td>4</td><td>6(×0)</td><td>9(~)</td><td>5</td><td>4(~)</td></tr>
+      </table>
+      <div class="gantt">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;">RR Gantt (TQ=2): P₁|P₂|P₃|P₁|P₄|P₂|P₁</div>
+        <div class="gantt-row">
+          <div class="gantt-bar g1" style="width:40px;">P₁</div>
+          <div class="gantt-bar g2" style="width:40px;">P₂</div>
+          <div class="gantt-bar g3" style="width:40px;">P₃</div>
+          <div class="gantt-bar g1" style="width:40px;">P₁</div>
+          <div class="gantt-bar g4" style="width:20px;">P₄</div>
+          <div class="gantt-bar g2" style="width:40px;">P₂</div>
+          <div class="gantt-bar g1" style="width:20px;">P₁</div>
+        </div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">0  2  4  6  8  9  11 12</div>
+      </div>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>Priority Scheduling</div>
+      <ul class="point-list">
+        <li>Each process has a <strong>priority number</strong></li>
+        <li><strong>High value = High priority</strong> OR <strong>Low value = High priority</strong> (depends on system)</li>
+        <li>Can be <strong>Preemptive or Non-Preemptive</strong></li>
+        <li>Problem: <strong>Starvation</strong> — low priority process may never execute</li>
+        <li>Solution: <strong>Aging</strong> — gradually increase priority of waiting processes</li>
+      </ul>
+      <div class="divider"></div>
+      <table class="data-table">
+        <tr><th>Priority</th><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>
+        <tr><td>10(low)</td><td>P₁</td><td>0</td><td>10</td><td>12</td><td>12</td><td>7</td></tr>
+        <tr><td>20</td><td>P₂</td><td>1</td><td>30</td><td>8</td><td>7</td><td>3</td></tr>
+        <tr><td>30</td><td>P₃</td><td>2</td><td>20</td><td>4</td><td>2</td><td>0</td></tr>
+        <tr><td>40(high)</td><td>P₄</td><td>4</td><td>10</td><td>5</td><td>1</td><td>0</td></tr>
+      </table>
+      <div class="highlight-box warn" style="margin-top:0.75rem;">
+        <div class="icon">⚠️</div>
+        <div class="text">Assume: <strong>High value = High priority</strong> (from notes). Order: P₄→P₃→P₂→P₁</div>
+      </div>
+    </div>
+    <div class="card-full c5">
+      <div class="card-title"><div class="dot"></div>Multilevel Queue & Multilevel Feedback Queue</div>
+      <div class="compare-grid">
+        <div class="compare-col left">
+          <h4>Multilevel Queue</h4>
+          <ul class="point-list">
+            <li><strong>Highest Priority:</strong> System Process — uses RR</li>
+            <li><strong>Medium Priority:</strong> Interactive Process — uses SJF</li>
+            <li><strong>Lowest Priority:</strong> Batch Process — uses FCFS</li>
+            <li><strong>Drawback:</strong> Any process with lowest priority takes longer in CPU and stays longer</li>
+            <li>Process cannot move between queues</li>
+          </ul>
+        </div>
+        <div class="compare-col right">
+          <h4>Multilevel Feedback Queue</h4>
+          <ul class="point-list">
+            <li>Processes can <strong>move between queues</strong></li>
+            <li>P₁ enters queue TQ=3 → if completed, exit; else moves down</li>
+            <li>Next queue TQ=4 → if completed exit; else moves down</li>
+            <li>Next queue TQ=8 → if completed exit; else FCFS</li>
+            <li>Final queue: <strong>FCFS</strong> — remaining all executed in FCFS manner</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 5: SYNCHRONIZATION ========= -->
+<div id="ch5" class="chapter">
+  <div class="chapter-title" style="color:var(--accent5);">
+    <div class="icon" style="background:rgba(239,68,68,0.15);">🔄</div>
+    Chapter 5: Process Synchronization
+  </div>
+  <div class="cards-grid">
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>What is Process Synchronization?</div>
+      <ul class="point-list">
+        <li>A mechanism in OS to <strong>manage execution of multiple processes</strong> that are having shared resources</li>
+        <li>Main purpose: ensure <strong>data consistency</strong>, no race condition, avoid deadlock in multi-process environment</li>
+        <li>Processes categorized as: <strong>Independent</strong> and <strong>Co-operative</strong></li>
+      </ul>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>Race Condition</div>
+      <ul class="point-list">
+        <li>If processes are <strong>not synchronized</strong> and we get <strong>wrong results</strong> — such condition is called <strong>Race Condition</strong></li>
+        <li>Example: P₁: Load R₁,Count → Inc R₁ → Store Count,R₁ | P₂: Load R₂,Count → DCR R₂ → Store Count,R₂</li>
+        <li>If P₁ and P₂ access shared 'count' simultaneously → wrong result</li>
+      </ul>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Independent vs Co-operative Processes</div>
+      <table class="data-table">
+        <tr><th>Independent</th><th>Co-operative</th></tr>
+        <tr><td>Not affected by other processes</td><td>Can be affected by other processes</td></tr>
+        <tr><td>No data sharing</td><td>Data sharing occurs</td></tr>
+        <tr><td>Synchronization NOT required</td><td>Synchronization IS required</td></tr>
+        <tr><td>Race condition cannot occur</td><td>Race condition can occur</td></tr>
+        <tr><td>Two separate programs running independently</td><td>Producer-Consumer problem seen</td></tr>
+      </table>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>Critical Section</div>
+      <ul class="point-list">
+        <li>Part of the program where <strong>shared resources are accessed</strong> by various processes</li>
+        <li>P₁ and P₂ <strong>cannot enter into their critical section</strong> at the same time</li>
+        <li><strong>Entry Code:</strong> Request permission to enter CS</li>
+        <li><strong>Critical Section:</strong> Access shared resource</li>
+        <li><strong>Exit Code:</strong> Signal leaving CS</li>
+        <li>To get rid of race condition → need <strong>Critical Section Solution</strong></li>
+      </ul>
+    </div>
+    <div class="card c6">
+      <div class="card-title"><div class="dot"></div>Role of Synchronization</div>
+      <ul class="point-list">
+        <li><strong>1. Preventing Race Conditions:</strong> Ensure processes don't access shared data at same time, avoiding inconsistent results</li>
+        <li><strong>2. Mutual Exclusion:</strong> Allows only ONE process in the critical section at a time</li>
+        <li><strong>3. Process Co-ordination:</strong> Lets processes wait for specific conditions</li>
+        <li><strong>4. Deadlock Prevention:</strong> Avoid circular waits and indefinite blocking using proper resource handling</li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>Critical Section Solution — Lock</div>
+      <ul class="point-list">
+        <li>do{ acquire lock → CS → release lock }while()</li>
+        <li><strong>Problems:</strong> Execute in User mode | Multi-process solution | <strong>No mutual exclusion guarantee</strong></li>
+      </ul>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lock_solution</div>
+        <div class="code-block">
+<span class="cm">// Using Lock Variable</span>
+<span class="kw">while</span>(lock == <span class="num">1</span>); <span class="cm">// Busy wait</span>
+lock = <span class="num">1</span>;
+<span class="cm">// Critical Section</span>
+lock = <span class="num">0</span>;
+        </div>
+      </div>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>Test and Set — Hardware Solution</div>
+      <ul class="point-list">
+        <li>Atomic hardware instruction</li>
+        <li>P₁ gets lock=false (value = true), P₂ gets false → cannot enter CS</li>
+        <li>Ensures <strong>mutual exclusion via hardware</strong></li>
+      </ul>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>test_and_set.c</div>
+        <div class="code-block">
+<span class="kw">boolean</span> <span class="fn">test_and_set</span>(<span class="kw">boolean</span>* target) {
+  <span class="kw">boolean</span> rv = *target;
+  *target = <span class="kw">True</span>;
+  <span class="kw">return</span> rv;  <span class="cm">// False=0, True=1</span>
+}
+
+<span class="cm">// Usage:</span>
+<span class="kw">while</span>(<span class="fn">test_and_set</span>(&amp;lock)); <span class="cm">// Entry</span>
+<span class="cm">/* Critical Section */</span>
+lock = <span class="kw">false</span>;  <span class="cm">// Exit</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-full c2">
+      <div class="card-title"><div class="dot"></div>Semaphore — The Complete Story</div>
+      <div class="compare-grid">
+        <div class="compare-col left">
+          <h4>What is Semaphore?</h4>
+          <ul class="point-list">
+            <li>An <strong>integer variable</strong> used in mutual exclusion</li>
+            <li>Managed by various concurrent/co-operative processes to achieve synchronization</li>
+            <li><strong>Types:</strong> Counting (−∞ to +∞) and Binary (0,1)</li>
+            <li><strong>wait(S) / P(S) / down(S):</strong> Decrement → Entry Code</li>
+            <li><strong>signal(S) / V(S) / up(S):</strong> Increment → Exit Code</li>
+          </ul>
+        </div>
+        <div class="compare-col right">
+          <h4>Counting Semaphore</h4>
+          <ul class="point-list">
+            <li>Integer value — can take any <strong>non-negative value</strong></li>
+            <li>Used to manage <strong>multiple instances of a resource</strong></li>
+            <li>S = N (number of resources)</li>
+            <li>Syntax: Semaphore 6; S=N; Of resources; wait(S)(decrement); signal(S)(increment)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="code-wrap" style="margin-top:1rem;">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>semaphore_operations.c</div>
+        <div class="code-block">
+<span class="cm">// Down / Wait / P() — Entry Code</span>
+<span class="kw">Down</span>(<span class="fn">Semaphore S</span>) {
+  S.value = S.value - <span class="num">1</span>;
+  <span class="kw">if</span> (S.value &lt; <span class="num">0</span>) {
+    <span class="cm">// Put process (PCB) in suspend list, sleep();</span>
+  } <span class="kw">else</span> {
+    <span class="kw">return</span>;
+  }
+}
+
+<span class="cm">// Up / Signal / V() — Exit Code</span>
+<span class="kw">VP</span>(<span class="fn">Semaphore S</span>) {
+  S.value = S.value + <span class="num">1</span>;
+  <span class="kw">if</span> (S.value &lt; <span class="num">0</span>) {
+    <span class="cm">// Select a process from suspend list, value_up();</span>
+  }
+}
+
+<span class="cm">// P() = Down = Wait → Entry Code</span>
+<span class="cm">// V() = Up = Signal → Exit Code</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-full c3">
+      <div class="card-title"><div class="dot"></div>Producer-Consumer Problem (Must Learn for Exam!)</div>
+      <div class="highlight-box warn">
+        <div class="icon">📌</div>
+        <div class="text">Cases must be learned for exam! This is a classic synchronization problem.</div>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col left">
+          <h4>Consumer Side</h4>
+          <div class="code-block" style="font-size:0.75rem;">
+<span class="kw">void</span> <span class="fn">consumer</span>(<span class="kw">void</span>) {
+  <span class="kw">int</span> itemc;
+  <span class="kw">while</span>(true) {
+    <span class="kw">while</span>(count == <span class="num">0</span>);
+    itemc = Buffer[out];
+    out = (out+<span class="num">1</span>) mod n;
+    count = count - <span class="num">1</span>;
+    <span class="fn">process_item</span>(itemc);
+  }
+}
+          </div>
+        </div>
+        <div class="compare-col right">
+          <h4>Producer Side</h4>
+          <div class="code-block" style="font-size:0.75rem;">
+<span class="kw">void</span> <span class="fn">producer</span>(<span class="kw">void</span>) {
+  <span class="kw">int</span> itemp;
+  <span class="kw">while</span>(count == n); <span class="cm">// if full wait</span>
+  Buffer[in] = itemp; <span class="cm">// put item</span>
+  in = (<span class="num">in</span>+<span class="num">1</span>) mod n;   <span class="cm">// circular</span>
+  count = count + <span class="num">1</span>;
+  <span class="cm">/* 1.Load Rp,count</span>
+     <span class="cm">2.Inc Rp</span>
+     <span class="cm">3.Store count,Rp */</span>
+}
+          </div>
+        </div>
+      </div>
+      <div class="highlight-box info" style="margin-top:1rem;">
+        <div class="icon">🔄</div>
+        <div class="text"><strong>in = (in+1) mod n</strong> — Circular buffer. 1 mod 8=1, 7 mod 8=7, 8 mod 8=0. This keeps index within 0 to n-1.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 6: THREADS ========= -->
+<div id="ch6" class="chapter">
+  <div class="chapter-title" style="color:var(--accent6);">
+    <div class="icon" style="background:rgba(236,72,153,0.15);">🧵</div>
+    Chapter 6: Threads in Operating System
+  </div>
+  <div class="cards-grid">
+    <div class="card c6">
+      <div class="card-title"><div class="dot"></div>What are Threads?</div>
+      <ul class="point-list">
+        <li>Threads in OS are the <strong>smallest units of CPU utilization</strong></li>
+        <li>Often called <strong>"lightweight processes"</strong></li>
+        <li>Allow <strong>multiple tasks within a single process to execute concurrently</strong></li>
+        <li>Share the process's <strong>code, data and resources</strong></li>
+        <li>Maintain their own <strong>program counters, stack and register sets</strong></li>
+      </ul>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>Thread vs Process</div>
+      <table class="data-table">
+        <tr><th>Process</th><th>Thread</th></tr>
+        <tr><td>System calls invoked in process</td><td>No system call invoked</td></tr>
+        <tr><td>OS treats different processes differently</td><td>All user-level threads treated as single task for OS</td></tr>
+        <tr><td>Different processes have different copies of data, files, code</td><td>Threads share same copy of code & data</td></tr>
+        <tr><td>Blocking context switching is SLOWER</td><td>Context switching is FASTER</td></tr>
+        <tr><td>Blocking one process won't block another</td><td>Blocking a thread blocks entire process</td></tr>
+      </table>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Key Components of a Thread</div>
+      <ul class="point-list">
+        <li><strong>Structure:</strong> Each thread has a thread ID, program counter, register set and a stack</li>
+        <li><strong>Shared Resources:</strong> All threads of a process share code section, data sections, OS resources</li>
+        <li><strong>Interdependence:</strong> If one thread blocks, all others get blocked</li>
+        <li><strong>Light Weight:</strong> Thread creation and context switching are faster than processes</li>
+        <li>These work under <strong>user-level application</strong></li>
+      </ul>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>Types of Threads</div>
+      <ul class="point-list">
+        <li><strong>1. User Level Threads:</strong> Managed by user-level thread library, OS doesn't know them</li>
+        <li><strong>2. Kernel Level Threads:</strong> Managed by OS kernel. Allows TRUE parallel execution on multi-core processors</li>
+        <li><strong>3. Hybrid Threads:</strong> User-level and Kernel-level are MAPPED together</li>
+        <li>Kernel level threads allow true parallel execution on multi-core processors</li>
+      </ul>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>Context Switching</div>
+      <ul class="point-list">
+        <li>Saving state of current process/thread and loading state of next one</li>
+        <li>If any process needs to be in block state → done by Kernel</li>
+        <li>Thread context switching is <strong>faster than process context switching</strong></li>
+        <li>Threads share address space → less data to save/restore</li>
+      </ul>
+    </div>
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>Multithreading</div>
+      <ul class="point-list">
+        <li>When same thing happens for <strong>more than two processes</strong> — that is called multithreading</li>
+        <li>Multiple threads within one process, each with own stack/register</li>
+        <li>All share same code and data</li>
+        <li>Example: T₁, T₂, T₃, T₄ within one process, all sharing code+data but own stack+reg</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 7: DEADLOCK ========= -->
+<div id="ch7" class="chapter">
+  <div class="chapter-title" style="color:var(--accent2);">
+    <div class="icon" style="background:rgba(6,182,212,0.15);">💀</div>
+    Chapter 7: Deadlock
+  </div>
+  <div class="cards-grid">
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Deadlock vs Starvation</div>
+      <table class="data-table">
+        <tr><th>Deadlock</th><th>Starvation</th></tr>
+        <tr><td>Processes wait for each other's resources</td><td>A process waits indefinitely due to low priority</td></tr>
+        <tr><td>Circular wait and resource holding</td><td>Unfair resource allocation or scheduling policies</td></tr>
+        <tr><td>No involved process makes progress</td><td>One process continues while others don't</td></tr>
+        <tr><td>Easier to detect via graph cycles</td><td>Harder to detect — depends on scheduling patterns</td></tr>
+      </table>
+    </div>
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>Resource Allocation Graph (RAG)</div>
+      <ul class="point-list">
+        <li><strong>Vertex:</strong> Process (circle Pi) or Resource (rectangle Ri)</li>
+        <li><strong>Allocation Edge:</strong> R→P (resource allocated to process)</li>
+        <li><strong>Request Edge:</strong> P→R (process requesting resource)</li>
+        <li><strong>Single instance:</strong> If circular wait → always deadlock</li>
+        <li><strong>Multi-instance:</strong> Circular wait → may or may not be deadlock</li>
+        <li>Dot in resource = instance (1 dot = single, 2 dots = multi-instance)</li>
+      </ul>
+    </div>
+    <div class="card-full c3">
+      <div class="card-title"><div class="dot"></div>Banker's Algorithm — Deadlock Avoidance</div>
+      <div class="highlight-box success">
+        <div class="icon">✅</div>
+        <div class="text"><strong>Banker's Algorithm</strong> = Deadlock Avoidance. <strong>RAG</strong> = Deadlock Detection.</div>
+      </div>
+      <div class="algo-box">
+        <div class="algo-title">How Banker's Algorithm Works:</div>
+        <ol class="algo-steps">
+          <li>Calculate <strong>Remaining Need</strong> = Max Need − Allocated</li>
+          <li>Check if Remaining Need ≤ Available resources</li>
+          <li>If YES → allocate, process runs, then releases resources</li>
+          <li>Add released resources back to Available</li>
+          <li>Select next process whose remaining need ≤ new Available</li>
+          <li>Repeat until all processes complete → <strong>Safe Sequence found</strong></li>
+          <li>If no safe sequence → <strong>DEADLOCK</strong></li>
+        </ol>
+      </div>
+      <div style="font-size:0.85rem;color:var(--muted);margin:0.75rem 0 0.5rem;">📊 Numerical from Notes: A=10, B=2, C=7</div>
+      <table class="data-table">
+        <tr><th>Process</th><th>Alloc A</th><th>Alloc B</th><th>Alloc C</th><th>Max A</th><th>Max B</th><th>Max C</th><th>Remain A</th><th>Remain B</th><th>Remain C</th></tr>
+        <tr><td>P₁</td><td>0</td><td>1</td><td>0</td><td>7</td><td>5</td><td>3</td><td>7</td><td>4</td><td>3</td></tr>
+        <tr><td>P₂</td><td>2</td><td>0</td><td>0</td><td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>2</td></tr>
+        <tr><td>P₃</td><td>3</td><td>0</td><td>2</td><td>9</td><td>0</td><td>2</td><td>6</td><td>0</td><td>0</td></tr>
+        <tr><td>P₄</td><td>2</td><td>1</td><td>1</td><td>4</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td></tr>
+        <tr><td>P₅</td><td>0</td><td>0</td><td>2</td><td>5</td><td>3</td><td>3</td><td>5(~)</td><td>3(~)</td><td>1(~)</td></tr>
+      </table>
+      <div class="formula">Available = (10−7, 2−2, 7−5) = (3, 3, 2)</div>
+      <div class="highlight-box info">
+        <div class="icon">🔑</div>
+        <div class="text"><strong>Safe Sequence: P₂ → P₄ → P₅ → P₁ → P₃</strong> (No deadlock!)<br>
+        Remember: Remaining should be LESS THAN available, otherwise we can't take the process.</div>
+      </div>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>Single Instance RAG — Numerical</div>
+      <ul class="point-list">
+        <li>P₁ has R₁ allocated, requests R₂</li>
+        <li>P₂ has R₂ allocated, requests R₁</li>
+        <li>Availability = (0,0) — both taken</li>
+        <li><strong>→ DEADLOCK!</strong> (circular wait in single instance)</li>
+      </ul>
+      <table class="data-table" style="margin-top:0.5rem;">
+        <tr><th></th><th>Alloc R₁</th><th>Alloc R₂</th><th>Req R₁</th><th>Req R₂</th></tr>
+        <tr><td>P₁</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>P₂</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>Multi-Instance RAG — Numerical</div>
+      <ul class="point-list">
+        <li>If one process has taken both instances → another process can take if something left</li>
+        <li>Multi-instance: check availability before declaring deadlock</li>
+      </ul>
+      <table class="data-table" style="margin-top:0.5rem;">
+        <tr><th></th><th>Alloc R₁</th><th>Alloc R₂</th><th>Req R₁</th><th>Req R₂</th></tr>
+        <tr><td>P₁</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>P₂</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>P₃</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+      </table>
+      <div class="formula">Availability=(0,1)→(0,1)→(1,2)→No Deadlock!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 8: MEMORY MGMT ========= -->
+<div id="ch8" class="chapter">
+  <div class="chapter-title" style="color:var(--accent3);">
+    <div class="icon" style="background:rgba(16,185,129,0.15);">💾</div>
+    Chapter 8: Memory Management
+  </div>
+  <div class="cards-grid">
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>C++ Data Types — sizeof() Output</div>
+      <ul class="point-list">
+        <li>This was in your OS Lab notes (08-01-26)</li>
+        <li>The program declares int, float, double, char and prints their sizes</li>
+      </ul>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>sizeof_demo.cpp</div>
+        <div class="code-block">
+<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">int</span>    myInt;
+  <span class="kw">float</span>  myFloat;
+  <span class="kw">double</span> myDouble;
+  <span class="kw">char</span>   myChar;
+  cout &lt;&lt; <span class="fn">sizeof</span>(myInt)    &lt;&lt; <span class="str">"\n"</span>; <span class="cm">// 4</span>
+  cout &lt;&lt; <span class="fn">sizeof</span>(myFloat)  &lt;&lt; <span class="str">"\n"</span>; <span class="cm">// 4</span>
+  cout &lt;&lt; <span class="fn">sizeof</span>(myDouble) &lt;&lt; <span class="str">"\n"</span>; <span class="cm">// 8</span>
+  cout &lt;&lt; <span class="fn">sizeof</span>(myChar)   &lt;&lt; <span class="str">"\n"</span>; <span class="cm">// 1</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cm">// Output: 4, 4, 8, 1</span>
+        </div>
+      </div>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Page Replacement (LRU)</div>
+      <ul class="point-list">
+        <li>LRU = <strong>Least Recently Used</strong></li>
+        <li>When page fault occurs, replace the page that was <strong>least recently used</strong></li>
+        <li>Lab task: WAP to implement LRU page replacement algorithm</li>
+        <li>Uses a queue/stack to track usage order</li>
+      </ul>
+      <div class="highlight-box info">
+        <div class="icon">💡</div>
+        <div class="text">LRU is optimal in practice — replace whatever was used farthest in the past</div>
+      </div>
+    </div>
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>Memory Management Key Concepts</div>
+      <ul class="point-list">
+        <li><strong>Hardware:</strong> Collection of physical elements of the computer system</li>
+        <li><strong>Source Code → Object Code</strong> (compilation/conversion)</li>
+        <li>Memory management allocates/deallocates memory for programs and OS itself</li>
+        <li><strong>CPU Registers:</strong> Stores data temporarily during execution</li>
+        <li>PCB Memory Limit field tells OS the memory boundary for a process</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CHAPTER 9: ALL CODE ========= -->
+<div id="ch9" class="chapter">
+  <div class="chapter-title" style="color:var(--accent4);">
+    <div class="icon" style="background:rgba(245,158,11,0.15);">💻</div>
+    Chapter 9: All Code — Lab Programs
+  </div>
+  <div class="cards-grid">
+    <div class="card c4">
+      <div class="card-title"><div class="dot"></div>sizeof() — Data Types in C++</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lab1_sizeof.cpp</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">int</span> myInt; <span class="kw">float</span> myFloat;
+  <span class="kw">double</span> myDouble; <span class="kw">char</span> myChar;
+  cout&lt;&lt;<span class="fn">sizeof</span>(myInt)&lt;&lt;<span class="str">"\n"</span>;    <span class="cm">// 4</span>
+  cout&lt;&lt;<span class="fn">sizeof</span>(myFloat)&lt;&lt;<span class="str">"\n"</span>;  <span class="cm">// 4</span>
+  cout&lt;&lt;<span class="fn">sizeof</span>(myDouble)&lt;&lt;<span class="str">"\n"</span>; <span class="cm">// 8</span>
+  cout&lt;&lt;<span class="fn">sizeof</span>(myChar)&lt;&lt;<span class="str">"\n"</span>;   <span class="cm">// 1</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+        </div>
+      </div>
+    </div>
+    <div class="card c1">
+      <div class="card-title"><div class="dot"></div>Fork() — Basic</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lab2_fork.c</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="fn">fork</span>();
+  <span class="fn">printf</span>(<span class="str">"Hello\n"</span>); <span class="cm">// 2 times</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cm">// With 2 forks: prints 4 times</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="fn">fork</span>(); <span class="fn">fork</span>();
+  <span class="fn">printf</span>(<span class="str">"Hello\n"</span>);
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+        </div>
+      </div>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Fork() — HW Question (Loop)</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lab3_fork_loop.c</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">int</span> a;
+  <span class="kw">for</span>(a=<span class="num">1</span>; a&lt;<span class="num">5</span>; a++)
+    <span class="fn">fork</span>();
+  <span class="fn">printf</span>(<span class="str">"%d\n"</span>, a); <span class="cm">// prints a=5</span>
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cm">// 4 forks → 2⁴ = 16 processes</span>
+<span class="cm">// Each prints "5" → 16 lines of 5</span>
+        </div>
+      </div>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>Fork() — Conditional HW</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lab4_fork_cond.c</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">if</span>(<span class="fn">fork</span>() &amp;&amp; <span class="fn">fork</span>()) {
+    <span class="fn">fork</span>();
+    <span class="fn">printf</span>(<span class="str">"Hello\n"</span>);
+  }
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cm">// Count carefully using truth table</span>
+<span class="cm">// fork() returns 0 to child, +ve to parent</span>
+        </div>
+      </div>
+    </div>
+    <div class="card c5">
+      <div class="card-title"><div class="dot"></div>Round Robin Scheduling (WAP)</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lab5_round_robin.c</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">int</span> bt[<span class="num">10</span>], wt[<span class="num">10</span>], tat[<span class="num">10</span>];
+  <span class="kw">int</span> n, quantum, total=<span class="num">0</span>;
+  <span class="kw">int</span> rem_bt[<span class="num">10</span>];
+  printf(<span class="str">"Enter processes &amp; quantum: "</span>);
+  scanf(<span class="str">"%d %d"</span>, &amp;n, &amp;quantum);
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;n;i++) {
+    scanf(<span class="str">"%d"</span>, &amp;bt[i]);
+    rem_bt[i] = bt[i]; wt[i]=<span class="num">0</span>;
+  }
+  <span class="kw">while</span>(<span class="num">1</span>) {
+    <span class="kw">int</span> done = <span class="num">1</span>;
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;n;i++) {
+      <span class="kw">if</span>(rem_bt[i]&gt;<span class="num">0</span>) {
+        done = <span class="num">0</span>;
+        <span class="kw">if</span>(rem_bt[i]&gt;quantum) {
+          total += quantum;
+          rem_bt[i] -= quantum;
+        } <span class="kw">else</span> {
+          total += rem_bt[i];
+          wt[i] = total - bt[i];
+          rem_bt[i] = <span class="num">0</span>;
+        }
+      }
+    }
+    <span class="kw">if</span>(done) <span class="kw">break</span>;
+  }
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;n;i++)
+    tat[i] = bt[i] + wt[i];
+  printf(<span class="str">"Process\tWT\tTAT\n"</span>);
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;n;i++)
+    printf(<span class="str">"P%d\t%d\t%d\n"</span>,i+<span class="num">1</span>,wt[i],tat[i]);
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+        </div>
+      </div>
+    </div>
+    <div class="card c6">
+      <div class="card-title"><div class="dot"></div>LRU Page Replacement (WAP)</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lab6_lru.c</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">int</span> frames, pages, pageFaults=<span class="num">0</span>;
+  <span class="kw">int</span> fr[<span class="num">10</span>], pg[<span class="num">20</span>], time[<span class="num">10</span>];
+  printf(<span class="str">"Frames: "</span>); scanf(<span class="str">"%d"</span>,&amp;frames);
+  printf(<span class="str">"Pages: "</span>);  scanf(<span class="str">"%d"</span>,&amp;pages);
+  printf(<span class="str">"Reference string: "</span>);
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;pages;i++) scanf(<span class="str">"%d"</span>,&amp;pg[i]);
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;frames;i++) { fr[i]=-<span class="num">1</span>; time[i]=<span class="num">0</span>; }
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;pages;i++) {
+    <span class="kw">int</span> found=<span class="num">0</span>;
+    <span class="kw">for</span>(<span class="kw">int</span> j=<span class="num">0</span>;j&lt;frames;j++) {
+      <span class="kw">if</span>(fr[j]==pg[i]) { found=<span class="num">1</span>; time[j]=i; <span class="kw">break</span>; }
+    }
+    <span class="kw">if</span>(!found) {
+      pageFaults++;
+      <span class="kw">int</span> lru=<span class="num">0</span>;
+      <span class="kw">for</span>(<span class="kw">int</span> j=<span class="num">1</span>;j&lt;frames;j++)
+        <span class="kw">if</span>(time[j]&lt;time[lru]) lru=j;
+      fr[lru]=pg[i]; time[lru]=i;
+    }
+  }
+  printf(<span class="str">"Page Faults: %d\n"</span>, pageFaults);
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+        </div>
+      </div>
+    </div>
+    <div class="card c3">
+      <div class="card-title"><div class="dot"></div>SJF Scheduling (WAP)</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>lab7_sjf.c</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+  <span class="kw">int</span> n, bt[<span class="num">20</span>], at[<span class="num">20</span>], ct[<span class="num">20</span>];
+  <span class="kw">int</span> wt[<span class="num">20</span>], tat[<span class="num">20</span>];
+  printf(<span class="str">"n: "</span>); scanf(<span class="str">"%d"</span>,&amp;n);
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;n;i++) {
+    printf(<span class="str">"AT BT for P%d: "</span>,i+<span class="num">1</span>);
+    scanf(<span class="str">"%d %d"</span>,&amp;at[i],&amp;bt[i]);
+  }
+  <span class="cm">// Sort by AT then BT (SJF non-preemptive)</span>
+  <span class="kw">int</span> visited[<span class="num">20</span>]={<span class="num">0</span>}, time=<span class="num">0</span>;
+  <span class="kw">for</span>(<span class="kw">int</span> k=<span class="num">0</span>;k&lt;n;k++) {
+    <span class="kw">int</span> min=<span class="num">9999</span>, idx=-<span class="num">1</span>;
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;n;i++) {
+      <span class="kw">if</span>(!visited[i] &amp;&amp; at[i]&lt;=time &amp;&amp; bt[i]&lt;min)
+        { min=bt[i]; idx=i; }
+    }
+    <span class="kw">if</span>(idx==-<span class="num">1</span>) { time++; k--; <span class="kw">continue</span>; }
+    time += bt[idx];
+    ct[idx] = time;
+    tat[idx] = ct[idx] - at[idx];
+    wt[idx] = tat[idx] - bt[idx];
+    visited[idx] = <span class="num">1</span>;
+  }
+  printf(<span class="str">"\nP\tAT\tBT\tCT\tTAT\tWT\n"</span>);
+  <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i&lt;n;i++)
+    printf(<span class="str">"P%d\t%d\t%d\t%d\t%d\t%d\n"</span>,
+      i+<span class="num">1</span>,at[i],bt[i],ct[i],tat[i],wt[i]);
+  <span class="kw">return</span> <span class="num">0</span>;
+}
+        </div>
+      </div>
+    </div>
+    <div class="card c2">
+      <div class="card-title"><div class="dot"></div>Semaphore — Mutual Exclusion Code</div>
+      <div class="code-wrap">
+        <div class="code-title"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>semaphore_mutex.c</div>
+        <div class="code-block">
+<span class="kw">#include</span><span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">#include</span><span class="str">&lt;semaphore.h&gt;</span>
+sem_t mutex;
+<span class="kw">int</span> count = <span class="num">0</span>;
+
+<span class="kw">void</span>* <span class="fn">process1</span>(<span class="kw">void</span>* arg) {
+  sem_wait(&amp;mutex);   <span class="cm">// P() / down()</span>
+  count++;            <span class="cm">// Critical Section</span>
+  sem_post(&amp;mutex);   <span class="cm">// V() / up()</span>
+  <span class="kw">return</span> NULL;
+}
+
+<span class="kw">void</span>* <span class="fn">process2</span>(<span class="kw">void</span>* arg) {
+  sem_wait(&amp;mutex);   <span class="cm">// P() / down()</span>
+  count--;            <span class="cm">// Critical Section</span>
+  sem_post(&amp;mutex);   <span class="cm">// V() / up()</span>
+  <span class="kw">return</span> NULL;
+}
+<span class="cm">// sem_wait = wait = P = down = decrement</span>
+<span class="cm">// sem_post = signal = V = up = increment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script src="script.js"></script>
+</body>
+</html>
